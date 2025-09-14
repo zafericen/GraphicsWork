@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+<title>Rotating Square</title>
+
+<script id="vertex-shader" type="x-shader/x-vertex">#version 300 es
+in vec2 vPosition;
+in vec4 vColor;
+out vec4 oColor;
+
+uniform float theta;
+
+void
+main()
+{
+    float s = sin( theta );
+    float c = cos( theta );
+
+    gl_Position.x = -s * vPosition.y + c * vPosition.x;
+    gl_Position.y =  s * vPosition.x + c * vPosition.y;
+    gl_Position.z = 0.0;
+    gl_Position.w = 1.0;
+
+    oColor = vColor;
+}
+</script>
+
+<script id="fragment-shader" type="x-shader/x-fragment">#version 300 es
+
+precision mediump float;
+in vec4 oColor;
+out vec4 outColor;
+
+void
+main()
+{
+    outColor = oColor;
+}
+</script>
+
+<script type="text/javascript" src="js/Common/webgl-utils.js"></script>
+<script type="text/javascript" src="js/Common/initShaders.js"></script>
+<script type="text/javascript" src="js/Common/MV.js"></script>
+<script type="text/javascript" src="js/rotatingSquare1.js"></script>
+</head>
+
+<body>
+<canvas id="gl-canvas" width="512" height="512">
+Oops ... your browser doesn't support the HTML5 canvas element
+</canvas>
+<button id = "Toggle"> Toggle</button>
+<button id = "SpeedUp"> SpeedUp</button>
+<button id = "SlowDown"> SlowDown</button>
+<button id = "Color"> Color</button>
+
+</body>
+</html>
+

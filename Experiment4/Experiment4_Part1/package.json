@@ -1,0 +1,10 @@
+{
+  "name": "Experiment4_Part1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "perspective2.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true
+}
